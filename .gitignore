@@ -1,0 +1,9 @@
+/obj/
+/personal-pinyin
+*.tsv
+*.bin
+*.db
+*.log
+*.dat
+*.zip
+*.tar.*

@@ -1,0 +1,24 @@
+<component>
+ <name>org.freedesktop.IBus.PersonalPinyin</name>
+ <description>Personal Pinyin</description>
+ <exec>EXE_PATH --ibus</exec>
+ <version>1.15.7.2</version>
+ <license>GPL</license>
+ <author>Personal Pinyin</author>
+ <homepage>https://github.com/libpinyin/ibus-libpinyin</homepage>
+ <textdomain>ibus-libpinyin</textdomain>
+ <engines>
+  <engine>
+   <name>personal-pinyin</name>
+   <language>zh_CN</language>
+   <license>GPL</license>
+   <author>Personal Pinyin</author>
+   <icon>/usr/share/ibus-libpinyin/icons/ibus-pinyin.svg</icon>
+   <layout>default</layout>
+   <longname>个人拼音</longname>
+   <description>个人拼音</description>
+   <rank>100</rank>
+   <symbol>拼</symbol>
+  </engine>
+ </engines>
+</component>
