@@ -91,6 +91,7 @@ FullPinyinEditor::processKeyEvent (guint keyval,
 void
 FullPinyinEditor::updatePinyin (void)
 {
+    LibPinyinBackEnd::instance ().setPinyinOptions (&m_config, m_text.c_str ());
     if (G_UNLIKELY (m_text.empty ())) {
         m_pinyin_len = 0;
         /* TODO: check whether to replace "" with NULL. */

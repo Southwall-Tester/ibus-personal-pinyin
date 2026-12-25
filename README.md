@@ -63,3 +63,7 @@ GPL-3.0-or-later，详见 LICENSE 和 AUTHORS。保留上游源文件中的版�
 ## 测试
 
 在图形桌面中运行 `bash smoke-test.sh`，使用临时目录、独立 IBus 总线和合成示例验证单键、全拼、简拼和时间上屏。需要 dbus-run-session。
+
+## 平翘舌
+
+全拼严格区分 z/zh、c/ch、s/sh。单独输入声母时允许简拼匹配翘舌音。若同一串中既有完整拼写又有同组简拼，优先保证完整音节准确，避免 libpinyin 在整串范围混用同一组声母。

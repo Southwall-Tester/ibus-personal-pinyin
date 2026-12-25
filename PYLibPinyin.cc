@@ -184,7 +184,7 @@ LibPinyinBackEnd::finalize (void) {
 }
 
 gboolean
-LibPinyinBackEnd::setPinyinOptions (Config *config)
+LibPinyinBackEnd::setPinyinOptions (Config *config, const char *input)
 {
     if (NULL == m_pinyin_context)
         return FALSE;
@@ -194,6 +194,22 @@ LibPinyinBackEnd::setPinyinOptions (Config *config)
 
     pinyin_option_t options = config->option()
         | USE_RESPLIT_TABLE | USE_DIVIDED_TABLE;
+    // Only bare initials may expand. A fully typed syllable in the same
+    // family wins because libpinyin ambiguity flags apply to the whole query.
+    const unsigned retroflex = PINYIN_AMB_Z_ZH | PINYIN_AMB_C_CH | PINYIN_AMB_S_SH;
+    options &= ~retroflex;
+    unsigned bare = 0, explicitSpelling = 0;
+    for (const char *p = input; p && *p; ++p) {
+        unsigned bit = *p == 'z' ? PINYIN_AMB_Z_ZH :
+                       *p == 'c' ? PINYIN_AMB_C_CH :
+                       *p == 's' ? PINYIN_AMB_S_SH : 0;
+        if (!bit) continue;
+        if (p[1] && strchr ("haeiouv", p[1]))
+            explicitSpelling |= bit;
+        else
+            bare |= bit;
+    }
+    options |= bare & ~explicitSpelling;
     pinyin_set_options (m_pinyin_context, options);
     return TRUE;
 }

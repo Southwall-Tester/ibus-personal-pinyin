@@ -38,7 +38,7 @@ public:
     LibPinyinBackEnd ();
     virtual ~LibPinyinBackEnd ();
 
-    gboolean setPinyinOptions (Config *config);
+    gboolean setPinyinOptions (Config *config, const char *input = nullptr);
     gboolean setChewingOptions (Config *config);
 
     pinyin_context_t * initPinyinContext (Config *config);

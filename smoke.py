@@ -29,3 +29,13 @@ for code,pattern in [('d','的'),('di','第'),('sy','试验'),('test','测试'),
     wait(50)
     assert len(commits)==1 and re.fullmatch(pattern,commits[0]),(code,commits)
     print(code,'OK')
+# Check strict spelling against common wrong-family characters.
+for code,wrong in [('zi','知只之指'),('zhi','子字自紫'),('ci','吃迟持池'),('chi','词次此刺'),('si','是时事市'),('shi','四死思丝')]:
+    c.reset()
+    wait(30)
+    result=[]
+    for key in code:
+        c.process_key_event(ord(key),0,0)
+    wait(70)
+    assert result and not set(result).intersection(wrong),(code,result)
+    print(code,'OK')
