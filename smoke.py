@@ -18,7 +18,7 @@ assert c.get_engine().get_name()=='personal-pinyin'
 import re
 commits=[]
 c.connect('commit-text',lambda c,t:commits.append(t.get_text()))
-for code,pattern in [('d','的'),('di','第'),('sy','试验'),('shi','是'),('sj',r'\d{4}-\d\d-\d\d \d\d:\d\d:\d\d'),('sjc',r'\d{10}')]:
+for code,pattern in [('d','的'),('di','第'),('sy','试验'),('test','测试'),('shi','是'),('sj',r'\d{4}-\d\d-\d\d \d\d:\d\d:\d\d'),('sjc',r'\d{10}')]:
     c.reset()
     wait(30)
     commits.clear()

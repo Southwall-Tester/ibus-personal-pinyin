@@ -13,7 +13,7 @@ mkdir -p "$tmp/run" "$tmp/component" "$tmp/config/personal-pinyin"
 ln -s "$PWD/personal-pinyin" "$tmp/engine"
 sed "s@EXE_PATH@$tmp/engine@" component.xml > "$tmp/component/personal.xml"
 printf 'd\t的\ndi\t第\n' > "$tmp/config/personal-pinyin/pins.tsv"
-printf 'sy\t试验\t20\n' > "$tmp/config/personal-pinyin/abbr.tsv"
+printf 'sy\t试验\t20\ntest\t测试\t20\n' > "$tmp/config/personal-pinyin/abbr.tsv"
 printf 'shi\t是\t50\n' > "$tmp/config/personal-pinyin/personal.tsv"
 dbus-run-session -- bash -ec '
 ibus-daemon -p disable -E disable -a "$IBUS_ADDRESS" &

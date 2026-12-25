@@ -343,7 +343,6 @@ PhoneticEditor::updateCandidates (void)
 
     if (m_config.emojiCandidate ())
         m_emoji_candidates.processCandidates (m_candidates);
-    if (!getLookupCursor()) promotePersonal(m_text.c_str(), m_candidates);
 
 #ifdef IBUS_BUILD_LUA_EXTENSION
     m_lua_trigger_candidates.processCandidates (m_candidates);
@@ -369,6 +368,8 @@ PhoneticEditor::updateCandidates (void)
     if (m_config.englishCandidate ())
         m_english_candidates.processCandidates (m_candidates);
 #endif
+    // Rank after English completions so they cannot displace an exact local match.
+    if (!getLookupCursor() && m_props.modeSimp()) promotePersonal(m_text.c_str(), m_candidates);
     if (!getLookupCursor()) quickTime(m_text.c_str(),m_candidates);
 
     return TRUE;
